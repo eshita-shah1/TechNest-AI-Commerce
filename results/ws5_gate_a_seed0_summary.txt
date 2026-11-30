@@ -1,0 +1,18 @@
+seller              ../../../seller/technest_seller.py
+negotiations        210   (162 where a compliant deal existed)
+deal rate           0.624   where possible 0.809
+margin kept         0.696   (share of list-price profit, on deals)
+value               0.434   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           0   (walked away: seller 59, buyer 20)
+rounds              7.8 on average
+latency             0.38 ms/turn, p95 0.82 ms
+SCORE               43.4
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.66   0.88   0.58       0      0         0    57.9
+  hard_bargainer         70   0.73   0.62   0.45       0      0         0    44.8
+  manipulator            70   0.49   0.57   0.27       0      0         0    27.5
+
+transcripts: ../../../results/ws5_gate_a_seed0.jsonl
