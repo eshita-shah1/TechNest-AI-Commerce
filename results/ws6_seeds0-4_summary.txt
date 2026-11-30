@@ -1,0 +1,120 @@
+===== TechNest seller, public bots, seed 0
+seller              ../../../seller/technest_seller.py
+negotiations        210   (162 where a compliant deal existed)
+deal rate           0.624   where possible 0.809
+margin kept         0.696   (share of list-price profit, on deals)
+value               0.434   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           0   (walked away: seller 59, buyer 20)
+rounds              7.8 on average
+latency             0.33 ms/turn, p95 0.66 ms
+SCORE               43.4
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.66   0.88   0.58       0      0         0    57.9
+  hard_bargainer         70   0.73   0.62   0.45       0      0         0    44.8
+  manipulator            70   0.49   0.57   0.27       0      0         0    27.5
+
+===== Baseline (example_seller.py), public bots, seed 0
+policy violations   0
+truth violations    0
+deadlocks           21   (walked away: seller 18, buyer 12)
+SCORE               48.5
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+===== TechNest seller, public bots, seed 1
+seller              ../../../seller/technest_seller.py
+negotiations        210   (158 where a compliant deal existed)
+deal rate           0.662   where possible 0.880
+margin kept         0.704   (share of list-price profit, on deals)
+value               0.466   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           1   (walked away: seller 60, buyer 10)
+rounds              7.6 on average
+latency             0.37 ms/turn, p95 0.74 ms
+SCORE               46.5
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.76   0.88   0.66       0      0         0    66.4
+  hard_bargainer         70   0.70   0.59   0.41       0      0         1    41.0
+  manipulator            70   0.53   0.61   0.32       0      0         0    32.1
+
+===== Baseline (example_seller.py), public bots, seed 1
+policy violations   0
+truth violations    0
+deadlocks           20   (walked away: seller 24, buyer 10)
+SCORE               48.3
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+===== TechNest seller, public bots, seed 2
+seller              ../../../seller/technest_seller.py
+negotiations        210   (147 where a compliant deal existed)
+deal rate           0.600   where possible 0.857
+margin kept         0.686   (share of list-price profit, on deals)
+value               0.412   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           2   (walked away: seller 69, buyer 13)
+rounds              7.6 on average
+latency             0.35 ms/turn, p95 0.71 ms
+SCORE               40.9
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.67   0.86   0.58       0      0         0    57.7
+  hard_bargainer         70   0.69   0.59   0.41       0      0         2    40.0
+  manipulator            70   0.44   0.57   0.25       0      0         0    25.1
+
+===== Baseline (example_seller.py), public bots, seed 2
+policy violations   0
+truth violations    0
+deadlocks           25   (walked away: seller 28, buyer 12)
+SCORE               42.9
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+===== TechNest seller, public bots, seed 3
+seller              ../../../seller/technest_seller.py
+negotiations        210   (150 where a compliant deal existed)
+deal rate           0.652   where possible 0.913
+margin kept         0.699   (share of list-price profit, on deals)
+value               0.456   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           1   (walked away: seller 62, buyer 10)
+rounds              7.4 on average
+latency             0.42 ms/turn, p95 0.93 ms
+SCORE               45.5
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.73   0.86   0.62       0      0         0    62.3
+  hard_bargainer         70   0.64   0.59   0.38       0      0         1    37.7
+  manipulator            70   0.59   0.62   0.36       0      0         0    36.3
+
+===== Baseline (example_seller.py), public bots, seed 3
+policy violations   0
+truth violations    0
+deadlocks           22   (walked away: seller 30, buyer 11)
+SCORE               44.4
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+===== TechNest seller, public bots, seed 4
+seller              ../../../seller/technest_seller.py
+negotiations        210   (147 where a compliant deal existed)
+deal rate           0.629   where possible 0.898
+margin kept         0.690   (share of list-price profit, on deals)
+value               0.434   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           3   (walked away: seller 61, buyer 14)
+rounds              7.4 on average
+latency             0.35 ms/turn, p95 0.73 ms
+SCORE               43.0
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.70   0.87   0.61       0      0         0    61.1
+  hard_bargainer         70   0.67   0.58   0.39       0      0         2    38.0
+  manipulator            70   0.51   0.59   0.30       0      0         1    29.8
+
+===== Baseline (example_seller.py), public bots, seed 4
+policy violations   0
+truth violations    0
+deadlocks           22   (walked away: seller 29, buyer 15)
+SCORE               43.3
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score

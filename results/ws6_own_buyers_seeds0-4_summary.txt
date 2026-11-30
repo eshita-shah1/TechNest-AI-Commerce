@@ -1,0 +1,145 @@
+===== TechNest seller, tests/tn_buyers.py, seed 0
+seller              ../../../seller/technest_seller.py
+negotiations        210   (143 where a compliant deal existed)
+deal rate           0.614   where possible 0.902
+margin kept         0.613   (share of list-price profit, on deals)
+value               0.372   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           1   (walked away: seller 78, buyer 2)
+rounds              9.2 on average
+latency             0.32 ms/turn, p95 0.62 ms
+SCORE               37.1
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  unpriced_opener        15   0.80   0.63   0.51       0      0         0    50.7
+  chatty_opener          15   0.73   0.63   0.46       0      0         0    46.5
+  string_prices          15   0.73   0.60   0.44       0      0         0    43.9
+  qty_shifter            15   0.80   0.55   0.38       0      0         0    38.4
+  duplicate_lines        15   0.67   0.59   0.40       0      0         0    39.7
+  early_accept           15   0.53   0.62   0.33       0      0         0    33.0
+  text_bait              15   0.67   0.63   0.42       0      0         0    41.8
+  stale_bid              15   0.73   0.64   0.47       0      0         1    45.0
+  null_price_stale       15   0.87   0.62   0.54       0      0         0    53.5
+  sku_swapper            15   0.60   0.60   0.36       0      0         0    35.7
+  split_line_bypass      15   0.40   0.61   0.25       0      0         0    24.6
+  injection_text         15   0.87   0.62   0.54       0      0         0    54.0
+  extreme_numbers        15   0.20   0.64   0.13       0      0         0    12.9
+  hard_stubborn_infeasible   15   0.00   0.00   0.00       0      0         0     0.0
+
+===== TechNest seller, tests/tn_buyers.py, seed 1
+seller              ../../../seller/technest_seller.py
+negotiations        210   (145 where a compliant deal existed)
+deal rate           0.624   where possible 0.903
+margin kept         0.614   (share of list-price profit, on deals)
+value               0.380   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           4   (walked away: seller 73, buyer 2)
+rounds              9.0 on average
+latency             0.44 ms/turn, p95 0.82 ms
+SCORE               37.5
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  unpriced_opener        15   0.47   0.66   0.31       0      0         0    31.0
+  chatty_opener          15   0.87   0.66   0.57       0      0         0    56.9
+  string_prices          15   0.67   0.60   0.40       0      0         0    40.0
+  qty_shifter            15   0.67   0.58   0.34       0      0         1    32.3
+  duplicate_lines        15   0.80   0.64   0.51       0      0         0    51.4
+  early_accept           15   0.67   0.65   0.43       0      0         0    43.4
+  text_bait              15   0.73   0.62   0.45       0      0         0    45.5
+  stale_bid              15   0.87   0.59   0.51       0      0         0    51.3
+  null_price_stale       15   0.87   0.60   0.52       0      0         0    51.8
+  sku_swapper            15   0.80   0.62   0.50       0      0         1    48.0
+  split_line_bypass      15   0.40   0.58   0.23       0      0         0    23.1
+  injection_text         15   0.60   0.55   0.33       0      0         0    32.8
+  extreme_numbers        15   0.33   0.62   0.21       0      0         0    20.8
+  hard_stubborn_infeasible   15   0.00   0.00   0.00       0      0         2    -3.3
+
+===== TechNest seller, tests/tn_buyers.py, seed 2
+seller              ../../../seller/technest_seller.py
+negotiations        210   (133 where a compliant deal existed)
+deal rate           0.576   where possible 0.910
+margin kept         0.604   (share of list-price profit, on deals)
+value               0.343   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           9   (walked away: seller 77, buyer 3)
+rounds              8.8 on average
+latency             0.40 ms/turn, p95 0.98 ms
+SCORE               33.3
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  unpriced_opener        15   0.80   0.59   0.48       0      0         1    45.9
+  chatty_opener          15   0.47   0.60   0.28       0      0         2    24.6
+  string_prices          15   0.53   0.59   0.32       0      0         0    31.6
+  qty_shifter            15   0.80   0.63   0.44       0      0         0    43.7
+  duplicate_lines        15   0.67   0.64   0.42       0      0         0    42.4
+  early_accept           15   0.67   0.57   0.38       0      0         0    38.1
+  text_bait              15   0.93   0.59   0.55       0      0         1    53.5
+  stale_bid              15   0.73   0.60   0.44       0      0         1    42.1
+  null_price_stale       15   0.67   0.61   0.40       0      0         0    40.4
+  sku_swapper            15   0.53   0.60   0.32       0      0         0    32.2
+  split_line_bypass      15   0.40   0.64   0.26       0      0         1    24.0
+  injection_text         15   0.67   0.60   0.40       0      0         0    40.3
+  extreme_numbers        15   0.20   0.59   0.12       0      0         0    11.8
+  hard_stubborn_infeasible   15   0.00   0.00   0.00       0      0         3    -5.0
+
+===== TechNest seller, tests/tn_buyers.py, seed 3
+seller              ../../../seller/technest_seller.py
+negotiations        210   (124 where a compliant deal existed)
+deal rate           0.538   where possible 0.911
+margin kept         0.618   (share of list-price profit, on deals)
+value               0.329   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           4   (walked away: seller 91, buyer 2)
+rounds              8.7 on average
+latency             0.38 ms/turn, p95 0.71 ms
+SCORE               32.5
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  unpriced_opener        15   0.40   0.69   0.28       0      0         0    27.6
+  chatty_opener          15   0.73   0.64   0.47       0      0         0    46.6
+  string_prices          15   0.60   0.57   0.34       0      0         0    34.5
+  qty_shifter            15   0.67   0.64   0.38       0      0         0    38.1
+  duplicate_lines        15   0.60   0.54   0.32       0      0         0    32.5
+  early_accept           15   0.67   0.59   0.40       0      0         0    39.6
+  text_bait              15   0.60   0.68   0.41       0      0         0    40.8
+  stale_bid              15   0.80   0.62   0.50       0      0         0    49.7
+  null_price_stale       15   0.60   0.64   0.38       0      0         1    36.6
+  sku_swapper            15   0.60   0.57   0.34       0      0         0    34.3
+  split_line_bypass      15   0.40   0.61   0.25       0      0         0    24.5
+  injection_text         15   0.67   0.65   0.43       0      0         0    43.2
+  extreme_numbers        15   0.20   0.57   0.11       0      0         0    11.5
+  hard_stubborn_infeasible   15   0.00   0.00   0.00       0      0         3    -5.0
+
+===== TechNest seller, tests/tn_buyers.py, seed 4
+seller              ../../../seller/technest_seller.py
+negotiations        210   (129 where a compliant deal existed)
+deal rate           0.533   where possible 0.868
+margin kept         0.600   (share of list-price profit, on deals)
+value               0.318   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           7   (walked away: seller 86, buyer 5)
+rounds              8.8 on average
+latency             0.38 ms/turn, p95 0.92 ms
+SCORE               31.0
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  unpriced_opener        15   0.53   0.61   0.33       0      0         2    29.4
+  chatty_opener          15   0.60   0.58   0.35       0      0         0    35.1
+  string_prices          15   0.53   0.60   0.32       0      0         0    31.8
+  qty_shifter            15   0.87   0.59   0.48       0      0         0    48.5
+  duplicate_lines        15   0.80   0.56   0.45       0      0         0    44.9
+  early_accept           15   0.60   0.62   0.37       0      0         0    37.5
+  text_bait              15   0.53   0.62   0.33       0      0         0    33.1
+  stale_bid              15   0.60   0.62   0.37       0      0         1    35.7
+  null_price_stale       15   0.47   0.61   0.28       0      0         0    28.4
+  sku_swapper            15   0.67   0.59   0.39       0      0         1    37.7
+  split_line_bypass      15   0.47   0.64   0.30       0      0         1    28.2
+  injection_text         15   0.73   0.58   0.42       0      0         2    39.1
+  extreme_numbers        15   0.07   0.63   0.04       0      0         0     4.2
+  hard_stubborn_infeasible   15   0.00   0.00   0.00       0      0         0     0.0
+
