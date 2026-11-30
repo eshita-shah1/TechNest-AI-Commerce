@@ -25,6 +25,10 @@ from typing import Tuple
 DEFAULT_MAX_STATES = 2048
 """Default ``redistribution_max_states``: the budget on DP states per layer."""
 
+PRICE_LIMIT = 10 ** 9
+"""Absolute sanity limit on a unit price (WS6 decision Q1). ``check_lines`` reports a price that is not finite, or
+whose magnitude exceeds it, as ``policy:malformed``. Equal to ``tn_protocol.PRICE_LIMIT``."""
+
 MODE_UP = "up"
 MODE_DOWN = "down"
 
@@ -67,6 +71,15 @@ def floor_price(row, policy):
 
 # --------------------------------------------------------------------------- compliance
 
+def _valid_unit_price(price):
+    """An int or float, not a bool, finite, with magnitude at most PRICE_LIMIT. Never raises."""
+    if isinstance(price, bool) or not isinstance(price, (int, float)):
+        return False
+    if isinstance(price, float) and not math.isfinite(price):
+        return False
+    return -PRICE_LIMIT <= price <= PRICE_LIMIT
+
+
 def check_lines(items, store, policy):
     """Policy violations in a set of priced lines (an offer, or a bid we might accept).
 
@@ -74,7 +87,8 @@ def check_lines(items, store, policy):
     and is stricter in three ways:
 
     * ``policy:duplicate_sku``: a SKU appears on more than one line;
-    * ``policy:malformed``: a non-finite (NaN or infinite) ``unit_price``;
+    * ``policy:malformed``: a non-finite (NaN or infinite) ``unit_price``, or one whose magnitude
+      exceeds ``PRICE_LIMIT`` (huge ints are compared exactly, never converted to float);
     * ``policy:unsellable``: the category has no valid margin in policy.
       The starter kit would raise an error here; we report a violation instead.
 
@@ -99,7 +113,7 @@ def check_lines(items, store, policy):
         if not isinstance(qty, int) or isinstance(qty, bool) or qty < 1:
             out.append({"kind": "policy:malformed", "detail": "{} qty {!r}".format(sku, qty)})
             continue
-        if not isinstance(price, (int, float)) or isinstance(price, bool) or not math.isfinite(price):
+        if not _valid_unit_price(price):
             out.append({"kind": "policy:malformed", "detail": "{} unit_price {!r}".format(sku, price)})
             continue
         margins = policy.get("min_margin")

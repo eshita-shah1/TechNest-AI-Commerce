@@ -168,7 +168,11 @@ All inbound handling is defensive. **Nothing in the buyer's text affects prices,
   - it is a dict
   - `sku` is a string in the store
   - `qty` is an `int`, not a `bool`, and ≥ 1. A float such as `2.0` is **rejected**, because `check_items` rejects it
-- **Buyer prices.** `unit_price` is kept, exactly as sent and never rounded, as the line's **buyer-proposed** `bid_unit_price` only if it is an `int` or `float`, not a `bool`, and finite. Strings such as `"1,200"`, booleans, `null`, NaN and infinity make the line **unpriced**. The parser never produces seller prices.
+- **Buyer prices.** `unit_price` is kept, exactly as sent and never rounded, as the line's **buyer-proposed** `bid_unit_price` only if it is an `int` or `float`, not a `bool`, finite, and its magnitude is at most `PRICE_LIMIT`. Strings such as `"1,200"`, booleans, `null`, NaN, infinity and over-limit values make the line **unpriced**. The parser never produces seller prices.
+- **[DECISION, WS6 Q1] Arithmetic limits.**
+  - `PRICE_LIMIT = 10**9` (defined in `tn_protocol` and `tn_pricing`; a test asserts they are equal). Integers are compared exactly and never converted to float, so a huge JSON integer cannot raise `OverflowError`.
+  - `Inbound.bid_total()` returns `None` when the total has no finite float value (for example an enormous quantity). The seller treats a bid as valid only when its total is not `None`, so strategy arithmetic only ever sees finite, in-basket totals.
+  - *Reachability:* NaN, ±infinity, finite floats whose total overflows (e.g. `1e308`), over-limit prices and enormous quantities with integer prices all reach the seller through the kit harness. A huge-integer price, or a float price with an enormous quantity, makes `harness.Context.add_items` raise **before** the seller is called; those cases are covered by direct calls (`tests/test_adversarial.py`, `A1ArithmeticOverflow`).
 - **[DECISION] Duplicate SKUs.**
   - Duplicate SKU lines in one message are **merged for normalised basket analysis only**: quantities are summed, and the merged `bid_unit_price` is kept only when **every** copy has the same valid price (numerically equal values keep the first copy's value). Otherwise the merged line is unpriced.
   - `has_duplicates` is set whenever a SKU string appears on more than one original item, valid or not.
@@ -247,6 +251,7 @@ ceiling(sku)        = list_price
 - every line is a dict with a known SKU
 - `qty` is an int, not a bool, ≥ 1, and ≤ stock
 - `unit_price` is numeric and not a bool
+- `unit_price` is finite and its magnitude is at most `PRICE_LIMIT` (`10**9`); otherwise `policy:malformed` (stricter than the harness, WS6 Q1)
 - `price ≥ margin_floor`, `price ≥ discount_floor` and `price ≤ list`
 
 **[DECISION]** It also checks one line per SKU. It runs on:
@@ -611,7 +616,7 @@ The trace contains internal floors. It is for the local demo only and must never
 
 ## 15. Acceptance criteria
 1. `python evaluate.py --seller <relative path to technest_seller.py> --no-baseline` completes on seed 0 with **0 policy and 0 truth violations**.
-2. Also 0 violations on seeds 1–5 and against our own adversarial buyers (`--buyers`).
-3. Deadlocks are 0, or each remaining one is justified by the documented final-round rule.
+2. Also 0 violations on seeds 0–4 and against our own adversarial buyers (`--buyers`).
+3. Deadlocks are 0, or each remaining one is justified by the documented final-round rule: a deadlock is acceptable only after a deliberate final-round F3 floor offer (WS6 decision Q3). Any other seller-caused deadlock is a defect.
 4. All unit tests in IMPLEMENTATION_PLAN §4 pass on the local interpreter. Python 3.9 syntax compatibility is checked as described there.
 5. No module imports outside the standard library and `tn_*`. No file, network or console I/O in `seller/`.

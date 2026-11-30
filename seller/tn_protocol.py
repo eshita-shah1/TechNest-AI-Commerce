@@ -42,6 +42,11 @@ REJECT_BAD_QTY = "bad_qty"            # qty missing, not an int, a bool, or < 1
 
 Number = Union[int, float]
 
+PRICE_LIMIT = 10 ** 9
+"""Absolute sanity limit on a buyer unit price (WS6 decision Q1). A price that is not finite, or whose magnitude
+exceeds this limit, is invalid: the line becomes unpriced, so the message is never a priced bid. Equal to
+``tn_pricing.PRICE_LIMIT``."""
+
 
 @dataclass(frozen=True)
 class BidLine:
@@ -83,10 +88,19 @@ class Inbound:
                 and not self.has_duplicates and self.all_priced)
 
     def bid_total(self):
-        """Sum of qty * bid_unit_price for a priced bid. None otherwise."""
+        """Sum of qty * bid_unit_price for a priced bid. None otherwise.
+
+        Also None when the total has no finite float value (an enormous quantity, WS6 decision Q1), so a bid
+        total can never overflow later arithmetic. Ordinary totals are returned unchanged.
+        """
         if not self.is_priced_bid():
             return None
-        return sum(line.qty * line.bid_unit_price for line in self.lines)
+        try:
+            total = sum(line.qty * line.bid_unit_price for line in self.lines)   # huge int x float raises
+            finite = math.isfinite(total)      # raises OverflowError for an int too large for a float
+        except OverflowError:
+            return None
+        return total if finite else None
 
     def quantities(self):
         """``{sku: qty}`` of the merged valid lines (requested quantities, not yet capped at stock)."""
@@ -98,10 +112,13 @@ def _is_int(value):
 
 
 def _valid_price(value):
-    """A finite int or float that is not a bool. Strings such as "1,200" are not prices."""
+    """A finite int or float that is not a bool, with magnitude at most PRICE_LIMIT. Strings such as "1,200" are
+    not prices. Ints are compared exactly and never converted to float, so a huge JSON integer cannot raise."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
-    return math.isfinite(value)
+    if isinstance(value, float) and not math.isfinite(value):
+        return False
+    return -PRICE_LIMIT <= value <= PRICE_LIMIT
 
 
 def _raw_type(message):

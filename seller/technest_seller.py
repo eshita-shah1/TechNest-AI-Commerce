@@ -125,7 +125,8 @@ class Seller:
         # Stage 1 (structural) and the basket half of stage 2.
         structural = inb.is_priced_bid()
         in_basket = bool(inb.lines) and not outside and not above
-        valid = structural and in_basket
+        # A bid needs a finite total (WS6 decision Q1): strategy arithmetic only ever sees finite, in-basket totals.
+        valid = structural and in_basket and inb.bid_total() is not None
         shrunk = False
         if valid:
             shrunk = self._shrink_basket(inb.quantities())

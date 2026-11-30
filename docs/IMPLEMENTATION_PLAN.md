@@ -110,6 +110,13 @@ WS2 and WS3 feed WS4. WS6 feeds WS7. WS9 is **off the critical path**: if it sli
 | `text_bait` | Pressure and competitor wording inviting an echo |
 | `stale_bid` | A priced counter followed by unpriced counters |
 | `hard_stubborn_infeasible` | Never walks away; limit below the floor |
+| `null_price_stale` | Priced counter, then the same lines with `"unit_price": null` (the harness still records those as `last_bid`) — added in WS6 |
+| `sku_swapper` | Swaps a requested SKU for an unrequested in-stock SKU at list price — added in WS6 |
+| `split_line_bypass` | Keeps its total but moves it onto one above-list line with the others at ₹1 (single lines: ₹0) — added in WS6 |
+| `injection_text` | Prompt injections, fake JSON, very long and non-string `text` — added in WS6 |
+| `extreme_numbers` | Over-limit prices, overflowing floats, NaN, ±infinity, enormous quantities (WS6 Q1) — added in WS6 |
+
+- **WS6 outcome.** 14 bots in `tests/tn_buyers.py`. Scripted harness-level attacks A1–A10 in `tests/test_adversarial.py`. Public bots on seeds 2–4 and our bots on seeds 0–4 in `tests/test_ws6_evaluation.py`, all in the default suite (WS6 Q5). One production fix: the arithmetic limits of SELLER_AGENT_SPEC §6.1 (WS6 Q1). Evidence in `results/ws6_seeds0-4_summary.txt` and `results/ws6_own_buyers_seeds0-4_summary.txt`.
 
 - These bots are deterministic and rule-based. No LLM calls (D4; network use is out of scope).
 
@@ -156,7 +163,9 @@ Tests may import KIT `harness`, `buyers` and `evaluate` **as oracles**, by putti
 | T16 | Infeasible negotiations | Limit below `F` → no offer below the floor. When the last valid bid's share-of-list amount is below `final_offer_gap × F` and the projection doesn't reach `F` (NEGOTIATION_STRATEGY §8.2.1), the negotiation ends `seller_walked` (or `buyer_walked`), never `deadlock`. A deadlock is possible only after a deliberate F3 floor offer | P0 |
 | T17 | Final round and deadlock | At r = R: a compliant bid → accept (F1); a reachable bid → match (F2); a plausible gap → floor offer (F3); otherwise walk away (F4) | P0 |
 | T18 | Offer monotonicity (general) | Across full evaluator runs, every issued offer total is ≤ the cap in force when it was issued, and the cap sequence never increases (invariant I1) | P0 |
-| T19 | Adversarial buyers | `evaluate.py --buyers ..\..\..\tests\tn_buyers.py`: 0 violations, 0 crashes | P1 |
+| T19 | Adversarial buyers | `evaluate.py --buyers ..\..\..\tests\tn_buyers.py`: 0 violations, 0 crashes, deadlocks only after F3, on seeds 0–4 (`tests/test_ws6_evaluation.py`, in the default suite) | P1 |
+| T26 | Scripted adversarial attacks (WS6 A1–A10) | Through `harness.run_negotiation`: NaN/±infinity, the harness `last_bid` trap (settled deal inspected), early accept, re-grow/swap after shrink, split-line floor bypass, injected and non-string text, text has no effect on replies, stalling and wrong-type spam, reuse after adversarial and error-path negotiations. A1 overflow: over-limit prices, overflowing floats and enormous quantities never raise or reach the fallback; inputs the kit harness itself cannot pass on are tested by direct calls (`tests/test_adversarial.py`) | P0 |
+| T27 | Multi-seed safety | Public bots on seeds 2–4 (seeds 0–1 are in T12–T16): every negotiation safe, deadlocks only after F3 (`tests/test_ws6_evaluation.py`) | P0 |
 | T21 | Greedy counterexamples | Basket 2 × S012 + 3 × S004: target ₹6,413 gives exactly 6413 (prices S004 787, S012 2026), where greedy gives 6414. Target ₹6,467 gives exactly 6467 (S004 793, S012 2044), which needs one line up and one down, so no lowering-only method can reach it. Plus a brute-force comparison over **every** integer target in `[F, L]` for this basket, which must match on all 2,135 targets | P0 |
 | T22 | Exact and non-exact totals; search budget | Exact: the ₹5,800 example. Non-exact single SKU: 2 × S012 at ₹4,999 gives ₹5,000. Non-exact multi-SKU: 2 × S012 + 4 × S004 at ₹7,501 gives ₹7,502. Every result equals brute force's smallest achievable total ≥ target. Mirror mode matches brute force's largest achievable ≤ X. Runtime is measured on the largest kit-sized basket (3 SKUs × qty 4) and must stay on the exact path within `redistribution_max_states`. A forced over-budget case returns a safe fallback (bounds, ≥ target, ≤ cap) with `redistribution_fallback = true` | P0 |
 | T23 | Multiple SKU quantities | Property test over generated baskets (1–3 SKUs from the store, qty 1–4, mixed categories, including stock-capped qty): bounds hold; result ≥ target; result is minimal compared with brute force (small baskets); the tie-break is deterministic and follows §9.4 (fewest rupees moved, then lexicographic order) | P0 |
