@@ -53,7 +53,7 @@ WS2 and WS3 feed WS4. WS6 feeds WS7. WS9 is **off the critical path**: if it sli
 
 *Resolved contradiction (WS5 review):* an earlier version of §1.1 also listed "score above the local baseline" for Gate A. That requirement belongs to Gate B only.
 
-**WS5 Gate A record (seed 0, WS4 v1 parameters):** **passed.**
+**WS5 Gate A record (seed 0, WS4 v1 parameters):** **passed.** (Gate A was measured with the original WS4 v1 defaults; the WS7 freeze changed `beta` and `hedge_level`, see §3 WS7.)
 - 0 policy and 0 truth violations; 0 crashes (no `error` field in the `--log` transcripts and no fallback traces); 0 deadlocks; 150/150 tests passing.
 - For information (not a Gate A criterion): score 43.4 against the baseline's 48.5, which is for WS7 and Gate B.
 
@@ -122,6 +122,12 @@ WS2 and WS3 feed WS4. WS6 feeds WS7. WS9 is **off the critical path**: if it sli
 
 ### WS7 — Tuning (2 h)
 - Follow the protocol in NEGOTIATION_STRATEGY §10. Record every run in `results/tuning_log.md`.
+- **WS7 record (status: parameters frozen; Gate B NOT yet declared).**
+  - Harness `tests/ws7_tune.py` (tests in `tests/test_ws7_tune.py`); stages E1a–E6 and E8 on selection seeds 0–4; refine not run. All candidates, the exact baseline, the selection and the hold-out are in `results/ws7_runs.jsonl` and `results/tuning_log.md`.
+  - **Selection:** candidate B (`fa444969dbe0`: `beta` 2.0, `hedge_round` 5, `hedge_level` 0.40, `projection_window` 3, all else WS4 v1), an explicit **reviewer override** of the highest-public-mean rule (the ordinary choice was `69685d33b146`; B ranked 21st of 28 qualifying candidates). Rationale in the tuning log and NEGOTIATION_STRATEGY §10.
+  - **One-time hold-out (seeds 5–9): completed, cannot be repeated.** B public mean 48.0012 vs WS4 v1 defaults 43.8920 vs kit baseline 46.0286; own-bot mean B 35.0382 vs WS4 v1 defaults 35.2119.
+  - **Freeze:** production `DEFAULT_PARAMS` in `seller/tn_strategy.py` changed from WS4 v1 (`beta` 1.5, `hedge_level` 0.5) to candidate B (`beta` 2.0, `hedge_level` 0.40); the other ten parameters are unchanged.
+  - **Completed after the freeze:** the full test suite on the frozen seller (244 run, 0 failures, 1 intentional skip), and the official `evaluate.py` runs under identical conditions (frozen seller and `example_seller.py` on the seed-0 default run, seeds 0–4, and `--buyers tests/tn_buyers.py`). The exact commands, scores, safety results and cooperative closure rate are recorded in `results/ws7_gateb_summary.md` and `results/tuning_log.md`. Gate B has not been declared.
 
 ### WS8 — Submission preparation (1 h)
 - Default-run log, agent card, and a README section with run commands (§6).

@@ -39,28 +39,29 @@ class Hygiene(unittest.TestCase):
                 imported.add(node.module.split(".")[0])
         self.assertTrue(imported <= {"math", "dataclasses", "typing"}, imported)
 
-    def test_approved_v1_defaults(self):
+    def test_frozen_ws7_defaults(self):
+        """WS7 freeze: candidate B (fa444969dbe0). WS4 v1 had beta 1.5 and hedge_level 0.5; all else unchanged."""
         self.assertEqual(dataclasses.asdict(P), {
-            "open_level": 1.0, "end_level": 0.0, "beta": 1.5, "reciprocity_weight": 0.0, "accept_tolerance": 0.0,
-            "final_offer_gap": 0.90, "hedge_round": 5, "hedge_level": 0.5, "projection_window": 3,
+            "open_level": 1.0, "end_level": 0.0, "beta": 2.0, "reciprocity_weight": 0.0, "accept_tolerance": 0.0,
+            "final_offer_gap": 0.90, "hedge_round": 5, "hedge_level": 0.40, "projection_window": 3,
             "match_bid_enabled": True, "partial_basket_enabled": False, "redistribution_max_states": 2048})
         with self.assertRaises(dataclasses.FrozenInstanceError):
-            P.beta = 2.0
+            P.beta = 1.5
 
 
 class Schedule(unittest.TestCase):
 
     def test_position_shape_and_hedge(self):
         self.assertEqual(ts.position(1, R), 1.0)
-        self.assertAlmostEqual(ts.position(4, R), 1 - (3 / 9) ** 1.5)
-        self.assertEqual(ts.position(5, R), 0.5)                       # hedge: 1-(4/9)^1.5 = 0.70 -> 0.5
-        self.assertEqual(ts.position(6, R), 0.5)
-        self.assertAlmostEqual(ts.position(9, R), 1 - (8 / 9) ** 1.5)
+        self.assertAlmostEqual(ts.position(4, R), 1 - (3 / 9) ** 2.0)    # before the hedge round
+        self.assertEqual(ts.position(5, R), 0.40)                      # hedge: 1-(4/9)^2 = 0.80 -> 0.40
+        self.assertEqual(ts.position(6, R), 0.40)
+        self.assertAlmostEqual(ts.position(9, R), 1 - (8 / 9) ** 2.0)    # 0.21, already below the hedge level
         self.assertEqual(ts.position(10, R), 0.0)
         values = [ts.position(r, R) for r in range(1, 11)]
         self.assertEqual(values, sorted(values, reverse=True))
         no_hedge = dataclasses.replace(P, hedge_round=None)
-        self.assertAlmostEqual(ts.position(5, R, no_hedge), 1 - (4 / 9) ** 1.5)
+        self.assertAlmostEqual(ts.position(5, R, no_hedge), 1 - (4 / 9) ** 2.0)
         self.assertEqual(ts.position(1, 1), 0.0)
         self.assertEqual(ts.position(99, R), 0.0)
 

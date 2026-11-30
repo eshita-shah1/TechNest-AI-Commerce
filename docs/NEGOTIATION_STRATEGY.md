@@ -4,6 +4,8 @@ The status labels, risks (R*) and questions (Q*) are defined in [PROJECT_SPEC.md
 
 **Status: specification only. No parameter value below has been verified by experiment.** Every number marked [EXPERIMENTAL] is a starting hypothesis to be tuned (§10).
 
+> **WS7 update:** the parameters were tuned in WS7 and two production defaults are now frozen: `β` = 2.0 and `hedge_level` = 0.40 (candidate B, `fa444969dbe0`, a reviewer selection). §10 lists the original WS4 v1 values, the WS7 selection and the frozen defaults side by side. The status line above describes the original specification.
+
 ---
 
 ## 1. Facts the strategy is built on [VERIFIED]
@@ -97,7 +99,7 @@ T_plan(r)  = min(cap, T_sched(r))                    # never above the cap; alwa
   - when a plain plan offer (`OPEN`/`CONCEDE`) is issued, every valid bid is below `T_plan`, so we never offer less than the buyer bid
   - the only case where an issued offer is below a valid bid is `MATCH_CAPPED`: the bid is above our cap but not compliant, so we can neither accept it nor raise our offer
 - **Reciprocity** (P4, [EXPERIMENTAL], default 0) optionally makes our concession bigger when the buyer concedes meaningfully and smaller when it stalls. It acts only inside `T_sched`, so it can never break the cap or the floor.
-- **Early-leaver hedge** (P7, [EXPERIMENTAL]): by round `hedge_round`, the position must not exceed `hedge_level`. This guards against buyers that leave early. The local cooperative bot leaves after 6 rounds [VERIFIED]; hidden buyers' patience is unknown.
+- **Early-leaver hedge** (P7, [EXPERIMENTAL]): by round `hedge_round`, the position must not exceed `hedge_level`. This guards against buyers that leave early. The local cooperative bot leaves after 6 rounds [VERIFIED]; hidden buyers' patience is unknown. **WS7 frozen:** `hedge_round` = 5, `hedge_level` = 0.40 (WS4 v1: 5 / 0.5). Round 6 earned slightly more margin locally but only from buyers that stay until round 6, so round 5 was kept deliberately (§10).
 - **Initial offer** (round 1): `T_plan(1) = F + open_level × (L − F)`, which is ≤ `cap = L`. With `open_level = 1.0`, that is list price for every line. This matches the baseline's opening (`example_seller.py`), which scored 0 violations. If the opening bid in a `request` is already compliant and ≥ `T_plan(1)`, rule A3 (§8) accepts it.
 
 ### 4.4 Invariants (testable)
@@ -252,21 +254,28 @@ No special action. The schedule should put our offer at or near `end_level` by t
 
 ## 10. Experimental parameters to tune
 
-None of these values is verified. Defaults are starting hypotheses only.
+The "Starting hypothesis" column is the original specification. The last three columns record what was actually used: the **WS4 v1** defaults (untuned, used through Gate A and WS6), the **WS7 candidate B** reviewer selection, and the **frozen production defaults** now in `seller/tn_strategy.py`.
 
-| ID | Parameter | Meaning | Starting hypothesis | Tuning range |
-|---|---|---|---|---|
-| P1 | `open_level` | Opening position (1.0 = list) | 1.0 (same as the baseline) | 0.85–1.0 |
-| P2 | `end_level` | Position reached at round R (0 = floor) | 0.0 | 0.0–0.2 |
-| P3 | `β` (concession exponent) | Curve shape; > 1 holds firm early | > 1 (Boulware) | 1.0–3.0 |
-| P4 | `reciprocity_weight` | How much buyer concessions speed up ours | 0 (off) | 0–0.5 |
-| P5 | `accept_tolerance` | Accept bids slightly below plan (share of L − F) | 0 | 0–0.05 |
-| P6 | `final_offer_gap` | Final floor offer only if the last valid bid's share-of-list amount `ρ_last × L ≥ gap × F` (§8.2.1), unless the projection reaches `F` | 0.90 (WS4 v1, untuned) | 0.80–0.98 |
-| P7 | `hedge_round`, `hedge_level` | Cap on position by an early round, for early leavers | Off at first | round 4–6, level 0.3–0.7 |
-| P8 | `projection_window` | Bids used to extrapolate `projected_final_bid` | 2–3 | 2–4 |
-| P9 | `match_bid_enabled` | Rules A4 / F2 on or off | On | on/off (ablation) |
-| P10 | `partial_basket_enabled` | Sub-basket fallback | Off | on/off |
-| P11 | `redistribution_max_states` | Computation budget for the exact redistribution search (SELLER_AGENT_SPEC §9.5). This is a safety guard, not a strategy lever | Large enough that every kit-sized basket (≤ 3 SKUs × qty 4) takes the exact path | Set from the T22 runtime measurement |
+| ID | Parameter | Meaning | Starting hypothesis | Tuning range | WS4 v1 default | WS7 candidate B | **Frozen production default** |
+|---|---|---|---|---|---|---|---|
+| P1 | `open_level` | Opening position (1.0 = list) | 1.0 (same as the baseline) | 0.85–1.0 | 1.0 | 1.0 | **1.0** |
+| P2 | `end_level` | Position reached at round R (0 = floor) | 0.0 | 0.0–0.2 | 0.0 | 0.0 | **0.0** |
+| P3 | `β` (concession exponent) | Curve shape; > 1 holds firm early | > 1 (Boulware) | 1.0–3.0 | 1.5 | 2.0 | **2.0** |
+| P4 | `reciprocity_weight` | How much buyer concessions speed up ours | 0 (off) | 0–0.5 | 0 | 0 | **0** |
+| P5 | `accept_tolerance` | Accept bids slightly below plan (share of L − F) | 0 | 0–0.05 | 0 | 0 | **0** |
+| P6 | `final_offer_gap` | Final floor offer only if the last valid bid's share-of-list amount `ρ_last × L ≥ gap × F` (§8.2.1), unless the projection reaches `F` | 0.90 (WS4 v1, untuned) | 0.80–0.98 | 0.90 | 0.90 | **0.90** |
+| P7 | `hedge_round`, `hedge_level` | Cap on position by an early round, for early leavers | Off at first | round 4–6, level 0.3–0.7 | 5 / 0.5 | 5 / 0.40 | **5 / 0.40** |
+| P8 | `projection_window` | Bids used to extrapolate `projected_final_bid` | 2–3 | 2–4 | 3 | 3 | **3** |
+| P9 | `match_bid_enabled` | Rules A4 / F2 on or off | On | on/off (ablation) | on | on | **on** |
+| P10 | `partial_basket_enabled` | Sub-basket fallback | Off | on/off | off | off | **off** |
+| P11 | `redistribution_max_states` | Computation budget for the exact redistribution search (SELLER_AGENT_SPEC §9.5). This is a safety guard, not a strategy lever | Large enough that every kit-sized basket (≤ 3 SKUs × qty 4) takes the exact path | Set from the T22 runtime measurement | 2048 | 2048 | **2048** |
+
+### WS7 outcome (recorded in `results/tuning_log.md` and `results/ws7_runs.jsonl`)
+- **Tuning:** stages E1a–E6 and E8 on selection seeds 0–4 (public bots and `tests/tn_buyers.py`); refine was not run.
+- **Selection:** candidate B (`fa444969dbe0`) was chosen by the reviewer. This is an **explicit override** of the highest-public-mean rule: the ordinary rule would select `69685d33b146` (hedge round 6, projection window 2), and B ranks 21st of 28 qualifying candidates. Reason: hedge level 0.40 closes the same feasible cooperative deals at hedge rounds 4, 5 and 6; round 6 adds margin only from buyers that stay until round 6 (the local bot's exact limit), so round 5 is a robustness trade-off against less-patient buyers. Window 2's gain over 3 was a single seed-3 negotiation, so the default window 3 is kept.
+- **Selection-seed results for B (seeds 0–4):** public mean 47.1495; seed 0 49.2487 against the baseline's exact 48.48999517099441; own-bot mean 34.3005; 0 violations; 0 crashes; deadlocks only after F3.
+- **One-time hold-out (seeds 5–9, completed; not repeatable):** B public mean 48.0012, WS4 v1 defaults 43.8920, kit baseline 46.0286. B was above the baseline and above the WS4 v1 defaults on every hold-out seed. Own-bot mean: B 35.0382, WS4 v1 defaults 35.2119 (B 0.17 lower). 0 violations, 0 crashes, deadlocks only after F3.
+- **Freeze:** `β` and `hedge_level` were changed in `seller/tn_strategy.py`; all other defaults are unchanged from WS4 v1. The official evaluator runs on the frozen seller (IMPLEMENTATION_PLAN §1.3) and the full test suite have been completed; the evidence is in `results/ws7_gateb_summary.md`. Gate B has not been declared.
 
 ### Tuning protocol
 1. Fix correctness first: zero violations on seed 0 before any tuning.

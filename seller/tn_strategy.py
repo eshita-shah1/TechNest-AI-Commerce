@@ -6,8 +6,10 @@ ratios of valid bids), and the precedence rules A3-A5 (rounds < R) and F1-F4
 (final round). The seller layer (technest_seller.py) handles A1/A2, the
 basket, the cap, validation and text.
 
-The parameters are the approved WS4 v1 defaults. They are untuned starting
-values (section 10).
+The defaults are the WS7-frozen production parameters: candidate B
+(fa444969dbe0), a reviewer selection after tuning, validated once on hold-out
+seeds 5-9 (results/tuning_log.md). Relative to the original WS4 v1 defaults,
+only beta (1.5 -> 2.0) and hedge_level (0.5 -> 0.40) changed (section 10).
 
 No I/O, no mutable module state. Python 3.9+, standard library only.
 """
@@ -40,15 +42,18 @@ ACTION_MESSAGE = "message"
 
 @dataclass(frozen=True)
 class StrategyParams:
-    """NEGOTIATION_STRATEGY section 10. The defaults are the approved WS4 v1 values (untuned)."""
+    """NEGOTIATION_STRATEGY section 10. The defaults are the WS7-frozen values (candidate B, fa444969dbe0).
+
+    WS4 v1 had beta = 1.5 and hedge_level = 0.5; every other default is unchanged from WS4 v1.
+    """
     open_level: float = 1.0                 # P1
     end_level: float = 0.0                  # P2
-    beta: float = 1.5                       # P3
+    beta: float = 2.0                       # P3 (WS7 frozen; WS4 v1: 1.5)
     reciprocity_weight: float = 0.0         # P4 (off)
     accept_tolerance: float = 0.0           # P5
     final_offer_gap: float = 0.90           # P6
     hedge_round: Optional[int] = 5          # P7 (None disables the hedge)
-    hedge_level: float = 0.5                # P7
+    hedge_level: float = 0.40               # P7 (WS7 frozen; WS4 v1: 0.5)
     projection_window: int = 3              # P8
     match_bid_enabled: bool = True          # P9
     partial_basket_enabled: bool = False    # P10 (not implemented; must stay False)
