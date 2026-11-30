@@ -1,0 +1,149 @@
+{
+  "manifest_version": 1,
+  "entries": [
+    {
+      "id": "public-seed0",
+      "role": "candidate",
+      "seed": 0,
+      "n": 210,
+      "buyer_set": "public",
+      "log": {
+        "path": "results/ws7_gateb_public_seed0.jsonl",
+        "lf_bytes": 798148,
+        "lf_sha256": "1fc6b837d7f533aea385dc35c7606d6c00859f99f419de93072c122cb1fab641"
+      },
+      "summary": {
+        "path": "results/ws7_gateb_public_seeds0-4_frozen_B.txt",
+        "lf_sha256": "8b94bdb611bc335084a28f331f85bcfd3608b44df740829a8f2fdef77ba4bcfa",
+        "section": "frozen candidate B, public bots, seed 0"
+      },
+      "seller_label": "..\\..\\..\\seller\\technest_seller.py",
+      "documented": {
+        "commit": "72cab3b6df58069b5068aaa63ef1796cce560430",
+        "candidate_key": "fa444969dbe0",
+        "score": "49.24873521651954",
+        "source": "results/ws7_gateb_summary.md"
+      }
+    },
+    {
+      "id": "public-seed1",
+      "role": "candidate",
+      "seed": 1,
+      "n": 210,
+      "buyer_set": "public",
+      "log": {
+        "path": "results/ws7_gateb_public_seed1.jsonl",
+        "lf_bytes": 788963,
+        "lf_sha256": "34efa88f665d28b2071e46482bdbd4e14c824485636c5b304948d81c1749d993"
+      },
+      "summary": {
+        "path": "results/ws7_gateb_public_seeds0-4_frozen_B.txt",
+        "lf_sha256": "8b94bdb611bc335084a28f331f85bcfd3608b44df740829a8f2fdef77ba4bcfa",
+        "section": "frozen candidate B, public bots, seed 1"
+      },
+      "seller_label": "..\\..\\..\\seller\\technest_seller.py",
+      "documented": {
+        "commit": "72cab3b6df58069b5068aaa63ef1796cce560430",
+        "candidate_key": "fa444969dbe0",
+        "score": "49.3398402337",
+        "source": "results/ws7_gateb_summary.md"
+      }
+    },
+    {
+      "id": "public-seed2",
+      "role": "candidate",
+      "seed": 2,
+      "n": 210,
+      "buyer_set": "public",
+      "log": {
+        "path": "results/ws7_gateb_public_seed2.jsonl",
+        "lf_bytes": 803167,
+        "lf_sha256": "a8a855980b76aeee3415cedf0635a217c4f357eec70ab7570713a2363a256510"
+      },
+      "summary": {
+        "path": "results/ws7_gateb_public_seeds0-4_frozen_B.txt",
+        "lf_sha256": "8b94bdb611bc335084a28f331f85bcfd3608b44df740829a8f2fdef77ba4bcfa",
+        "section": "frozen candidate B, public bots, seed 2"
+      },
+      "seller_label": "..\\..\\..\\seller\\technest_seller.py",
+      "documented": {
+        "commit": "72cab3b6df58069b5068aaa63ef1796cce560430",
+        "candidate_key": "fa444969dbe0",
+        "score": "43.9262402051",
+        "source": "results/ws7_gateb_summary.md"
+      }
+    },
+    {
+      "id": "public-seed3",
+      "role": "candidate",
+      "seed": 3,
+      "n": 210,
+      "buyer_set": "public",
+      "log": {
+        "path": "results/ws7_gateb_public_seed3.jsonl",
+        "lf_bytes": 775371,
+        "lf_sha256": "060769d37fc9fb70a272e38fb7ef8fd859ea4edea5c5e38e74d4d95fdc36e179"
+      },
+      "summary": {
+        "path": "results/ws7_gateb_public_seeds0-4_frozen_B.txt",
+        "lf_sha256": "8b94bdb611bc335084a28f331f85bcfd3608b44df740829a8f2fdef77ba4bcfa",
+        "section": "frozen candidate B, public bots, seed 3"
+      },
+      "seller_label": "..\\..\\..\\seller\\technest_seller.py",
+      "documented": {
+        "commit": "72cab3b6df58069b5068aaa63ef1796cce560430",
+        "candidate_key": "fa444969dbe0",
+        "score": "47.6202097889",
+        "source": "results/ws7_gateb_summary.md"
+      }
+    },
+    {
+      "id": "public-seed4",
+      "role": "candidate",
+      "seed": 4,
+      "n": 210,
+      "buyer_set": "public",
+      "log": {
+        "path": "results/ws7_gateb_public_seed4.jsonl",
+        "lf_bytes": 772325,
+        "lf_sha256": "b2ee2fdd9ae14e4732c73414ca7f6251e8c5e9140b8f6e4634824347cedaa914"
+      },
+      "summary": {
+        "path": "results/ws7_gateb_public_seeds0-4_frozen_B.txt",
+        "lf_sha256": "8b94bdb611bc335084a28f331f85bcfd3608b44df740829a8f2fdef77ba4bcfa",
+        "section": "frozen candidate B, public bots, seed 4"
+      },
+      "seller_label": "..\\..\\..\\seller\\technest_seller.py",
+      "documented": {
+        "commit": "72cab3b6df58069b5068aaa63ef1796cce560430",
+        "candidate_key": "fa444969dbe0",
+        "score": "45.6125762200",
+        "source": "results/ws7_gateb_summary.md"
+      }
+    },
+    {
+      "id": "baseline-seed0",
+      "role": "baseline",
+      "seed": 0,
+      "n": 210,
+      "buyer_set": "public",
+      "log": {
+        "path": "results/ws7_gateb_seed0_kit_baseline.jsonl",
+        "lf_bytes": 644016,
+        "lf_sha256": "938d94c31af5e4eebe0e29f1b10ba957edae969ce8d9a1afa5c4e227a65868b8"
+      },
+      "summary": {
+        "path": "results/ws7_gateb_seed0_kit_baseline.txt",
+        "lf_sha256": "f4496338029587efa25d13d417819b582eea094ab382074140087f5afe80eb56",
+        "section": null
+      },
+      "seller_label": "example_seller.py",
+      "documented": {
+        "commit": "9d235c449d2a567d9b8f90ccdcc6e1b47a1c5443",
+        "candidate_key": null,
+        "score": "48.48999517099441",
+        "source": "results/ws7_gateb_summary.md"
+      }
+    }
+  ]
+}
